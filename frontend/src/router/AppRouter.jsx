@@ -8,6 +8,7 @@ import { Spinner } from "../components/Spinner";
 import { Users } from "../components/Users";
 import { Loby } from "../components/Loby";
 import { ProtectedRoute } from '../components/ProtectedRoute'
+import UserChats from "../components/UserChats";
 
 export function AppRouter() {
     return (
@@ -22,6 +23,7 @@ export function AppRouter() {
                 <Route path="/spinner" element={<Spinner />} />
                 <Route path="/users" element={<Users />} />
                 <Route path="/loby" element={<Loby />} />
+                <Route path="/chats/user/:userId" element={<UserChats />} />
             </Route>
 
         </Routes>

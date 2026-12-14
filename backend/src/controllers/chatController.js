@@ -175,12 +175,12 @@ export const chatsByUser = async (req, res) => {
             include: [
                 {
                     model: User,
-                    as: 'user1',
+                    as: 'usuario1',
                     attributes: ['id', 'email']
                 },
                 {
                     model: User,
-                    as: 'user2',
+                    as: 'usuario2',
                     attributes: ['id', 'email']
                 }
             ],
@@ -189,7 +189,7 @@ export const chatsByUser = async (req, res) => {
 
         const listaChats = chats.map(chat => {
             const soyUser1 = chat.idUser1 === userId
-            const otroUsuario = soyUser1 ? chat.user2 : chat.user1
+            const otroUsuario = soyUser1 ? chat.usuario2 : chat.usuario1
 
             return {
                 chatId: chat.id,
@@ -210,4 +210,46 @@ export const chatsByUser = async (req, res) => {
         });
     }
 
+}
+
+export const solicitudesPendientes = async (req, res) => {
+    try {
+        const idUser = Number(req.params.userId)
+        const authenticatedUser = req.user.id
+
+        if (idUser !== authenticatedUser) {
+            return res.status(401).json({ error: 'No tienes permiso para obtener los chats' })
+        }
+
+        const chats = await Chat.findAll({
+            where: {
+                idUser2: idUser,
+                estado: 'pendiente'
+            },
+            include: [
+                {
+                    model: User,
+                    as: 'usuario1',
+                    attributes: ['id', 'email']
+                }
+            ],
+            order: [['createdAt', 'DESC']]
+        })
+
+        const solicitudes = chats.map(chat => ({
+            chatId: chat.id,
+            estado: chat.estado,
+            usuario: {
+                id: chat.usuario1?.id,
+                email: chat.usuario1?.email
+            }
+        }))
+        return res.status(200).json(solicitudes)
+    } catch (error) {
+        console.error("Error al consultar mensajes:", error);
+
+        return res.status(500).json({
+            error: `Error en el servidor: ${error.message}`
+        });
+    }
 }

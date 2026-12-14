@@ -71,3 +71,24 @@ export const getMessages = async (chatId) => {
         throw error;
     }
 };
+
+export const getChatsByUserId = async (userId) => {
+    try {
+        const token = localStorage.getItem("token");
+        const url = import.meta.env.VITE_HOST_URL
+        const response = await axios.get(`${url}/chat/userChats/${userId}`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+        const data = response.data
+        return data
+    } catch (error) {
+        if (axios.isAxiosError(error)) {
+            console.error('Error de Axios:', error.response?.data || error.message);
+        } else {
+            console.error('Error inesperado:', error);
+        }
+        throw error;
+    }
+}

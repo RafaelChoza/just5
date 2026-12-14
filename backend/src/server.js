@@ -96,7 +96,7 @@ io.on('connection', (socket) => {
 async function conectarDB() {
     try {
         await db.authenticate()
-        await db.sync() // Crea automáticamente las tablas si tienes modelos definidos
+        await db.sync({alter: true}) // Crea automáticamente las tablas si tienes modelos definidos
         console.log('Conexión exitosa a MySQL')
     } catch (error) {
         console.error('Error al conectar a la base de datos:', error)
