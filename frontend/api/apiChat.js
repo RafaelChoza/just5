@@ -92,3 +92,25 @@ export const getChatsByUserId = async (userId) => {
         throw error;
     }
 }
+
+export const solicitudesPendientes = async (userId) => {
+    try {
+        const token = localStorage.getItem('token')
+        const url = import.meta.env.VITE_HOST_URL
+        const response = await axios.get(`${url}/chat/solicitudes/${userId}`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+        const data = response.data
+        console.log(data)
+        return data
+    } catch (error) {
+        if (axios.isAxiosError(error)) {
+            console.error('Error de Axios:', error.response?.data || error.message);
+        } else {
+            console.error('Error inesperado:', error);
+        }
+        throw error;
+    }
+}
