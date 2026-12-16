@@ -72,19 +72,29 @@ export function Chat() {
             console.log("Usuarios conectados:", lista);
         };
 
+        const unirseASala = () => {
+            socket.emit("unirse_chat", chatId)
+            socket.emit("usuario-conectado", userId)
+        }
+
         socket.on("recibir_mensaje", manejarMensaje);
         socket.on("usuario_escribiendo", manejarEscribiendo);
         socket.on("usuario_dejo_escribir", manejarDejoEscribir);
         socket.on('usuarios-en-linea', manejarUsuariosConectados)
+        socket.on("connect", unirseASala)
 
-        socket.emit("unirse_chat", chatId);
-        socket.emit("usuario-conectado", userId);
+        if(!socket.connected) {
+            socket.connect()
+        } else {
+            unirseASala()
+        }
 
         return () => {
             socket.off("recibir_mensaje", manejarMensaje);
             socket.off("usuario_escribiendo", manejarEscribiendo);
             socket.off("usuario_dejo_escribir", manejarDejoEscribir);
             socket.off('usuarios-en-linea', manejarUsuariosConectados)
+            socket.off("connect", unirseASala)
         };
 
     }, [chatId, queryClient, userId]);
