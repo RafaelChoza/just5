@@ -13,6 +13,6 @@ export function useUser() {
     })
 
     return {
-        user: data
+        user: data ?? []
     }
 }

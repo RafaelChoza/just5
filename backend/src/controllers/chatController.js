@@ -213,6 +213,8 @@ export const chatsByUser = async (req, res) => {
 }
 
 export const solicitudesPendientes = async (req, res) => {
+    console.log("ID recibido por params:", req.params.userId);
+    console.log("ID autenticado:", req.user.id);
     try {
         const idUser = Number(req.params.userId)
         const authenticatedUser = req.user.id

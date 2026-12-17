@@ -4,29 +4,24 @@ import { useQuery } from "@tanstack/react-query"
 import { UserCard } from "./UserCard"
 import UserChats from "./UserChats"
 import { useUser } from "../hooks/useUser"
+import { useUsers } from "../hooks/useUsers"
+import { useSolicitudesChat } from "../hooks/useSolicitudesChat"
 
 
 export function Loby() {
 
     const { user } = useUser()
+    const { users, isLoading, isError } = useUsers()
+    const { solicitudes } = useSolicitudesChat()
 
     const userId = user?.user?.id
 
-    const { data } = useQuery({
-        queryKey: ["user", userId],
-        queryFn: () => getUserById(userId),
-        enabled: !!userId
-    })
-
-    const { data: users, isLoading } = useQuery({
-        queryKey: ['users'],
-        queryFn: getUsers
-    })
+    console.log(solicitudes)
 
     return (
         <>
             <h1 className="text-white text-center text-3xl md:text-5xl font-bold mt-5 px-4">
-                Bienvenido a la aplicacion <span className="text-green-300">{data?.user.email}</span>
+                Bienvenido a la aplicacion <span className="text-green-300">{user.email}</span>
             </h1>
             <div className="flex flex-row">
                 <div className="mt-8 bg-white rounded-2xl mx-auto p-6">
